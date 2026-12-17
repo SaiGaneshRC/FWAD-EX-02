@@ -29,9 +29,28 @@ Apply the migration files of the created app to the database
 STEP 8:
 Execute Django admin using localhost and create details for 10 entries
 
-PROGRAM:
+PROGRAM:from django.db import models
+
+
+class Student(models.Model):
+    name = models.CharField(max_length=100)
+    register_number = models.IntegerField(unique=True)
+    department = models.CharField(max_length=50)
+    course = models.CharField(max_length=100)
+    email = models.EmailField()
+
+    def __str__(self):
+        return self.name
+
+from django.contrib import admin
+from .models import Student
+
+admin.site.register(Student)
+
 
 OUTPUT:
+<img width="1277" height="553" alt="Screenshot 2026-12-17 133417" src="https://github.com/user-attachments/assets/e7844b5a-930e-44bc-8548-39cc84cf173f" />
+
 
 RESULT
 
