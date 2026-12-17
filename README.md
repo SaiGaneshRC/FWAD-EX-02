@@ -30,9 +30,28 @@ STEP 8:
 Execute Django admin using localhost and create details for 10 entries
 
 PROGRAM:
+from django.contrib import admin
+from .models import Student
+
+admin.site.register(Student) 
+from django.db import models
+
+
+class Student(models.Model):
+    name = models.CharField(max_length=100)
+    register_number = models.IntegerField(unique=True)
+    department = models.CharField(max_length=50)
+    course = models.CharField(max_length=100)
+    email = models.EmailField()
+
+    def __str__(self):
+        return self.name
+
 
 OUTPUT:
+<img width="1277" height="553" alt="Screenshot 2026-12-17 133417" src="https://github.com/user-attachments/assets/26d62d61-433b-4360-9e78-fcaf66d84761" />
 
-RESULT
+
+RESULT:
 
 Thus, the program for creating a Course Registration Database  using ORM has been executed successfully.
